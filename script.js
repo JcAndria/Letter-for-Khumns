@@ -19,27 +19,34 @@ envelopeScreen.addEventListener("click", () => {
 // The playful "No" button moves on both pointer and touch devices.
 // It stays inside the card so it remains usable on small screens.
 let noMoves = 0;
+
 function dodgeNoButton() {
-  if (noMoves >= 5) return;
-  noMoves++;
   const row = buttons.getBoundingClientRect();
   const btn = noButton.getBoundingClientRect();
+
   const maxX = Math.max(0, (row.width - btn.width) / 2 - 5);
   const maxY = 18;
+
   const x = (Math.random() * 2 - 1) * maxX;
   const y = (Math.random() * 2 - 1) * maxY;
+
   noButton.style.transform = `translate(${x}px, ${y}px)`;
-  if (noMoves === 5) {
-    noButton.setAttribute("aria-label", "No (you can still tap me)");
-  }
 }
-noButton.addEventListener("pointerenter", dodgeNoButton);
-noButton.addEventListener("touchstart", (event) => {
-  if (noMoves < 5) {
+
+// Desktop: move when the cursor approaches.
+noButton.addEventListener("pointerenter", (event) => {
+  if (event.pointerType !== "touch") {
+    dodgeNoButton();
+  }
+});
+
+// Mobile: move every time someone touches it.
+noButton.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "touch") {
     event.preventDefault();
     dodgeNoButton();
   }
-}, { passive: false });
+});
 
 yesButton.addEventListener("click", () => {
   title.textContent = "Yippeeee!";
