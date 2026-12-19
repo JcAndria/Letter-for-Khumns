@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9dce7">
+  <meta name="description" content="A little letter, just for you.">
+  <title>Letter for You ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <button class="envelope-screen" id="envelope-screen" type="button" aria-label="Open your letter">
+      <span class="sparkle sparkle-one">✦</span>
+      <span class="sparkle sparkle-two">♡</span>
+      <img class="envelope-art" src="https://jcandria.github.io/For-Khumns/envelope.png" alt="A pink envelope">
+      <span class="envelope-caption">♡ Letter for You ♡</span>
+      <span class="tap-hint">tap to open</span>
+    </button>
+
+    <section class="letter-screen" id="letter-screen" aria-live="polite" hidden>
+      <article class="letter-card" id="letter-card">
+        <div class="card-top">
+          <span>♡ A LITTLE LETTER ♡</span>
+          <span class="tiny-stars">✦ · ✧ · ✦</span>
+        </div>
+        <h1 id="letter-title">Will you be my Girlfriend?</h1>
+        <img class="cat-art" id="letter-cat"
+             src="https://jcandria.github.io/For-Khumns/cat_heart.gif"
+             alt="Cute cat holding a heart">
+        <div class="button-row" id="letter-buttons">
+          <button class="image-button yes-button" id="yes-button" type="button" aria-label="Yes">
+            <img src="https://jcandria.github.io/For-Khumns/yes.png" alt="Yes">
+          </button>
+          <button class="image-button no-button" id="no-button" type="button" aria-label="No">
+            <img src="https://jcandria.github.io/For-Khumns/no.png" alt="No">
+          </button>
+        </div>
+        <p class="final-message" id="final-message" hidden>
+          <strong>L'amour de ma vie:</strong><br>
+          For as long as i exist you will be loved.
+        </p>
+        <div class="card-bottom">MADE WITH ♡ JUST FOR YOU</div>
+      </article>
+      <p class="footer-note">a tiny corner of the internet, made with love ♡</p>
+    </section>
+  </main>
+  <div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
